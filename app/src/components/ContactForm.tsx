@@ -104,7 +104,7 @@ export default function ContactForm() {
       );
 
       setStatus('success');
-      setStatusMessage('Message sent successfully! I\'ll get back to you soon.');
+      setStatusMessage('Message sent. I\'ll get back to you soon.');
 
       // Reset form
       setFormData({ name: '', email: '', message: '' });
@@ -134,17 +134,16 @@ export default function ContactForm() {
   const isSubmitting = status === 'sending';
 
   return (
-    <div className="contact-form-section">
-      <div className="contact-form">
-        <h3>Send me a message</h3>
+    <div className="card contact-form">
+        <h3>Send a message</h3>
         <p className="form-description">
-          Fill out the form below to send me an email directly.
+          Goes straight to my inbox
         </p>
 
         <form onSubmit={handleSubmit} noValidate>
           <div className={`form-group ${touched.name && errors.name ? 'has-error' : ''}`}>
             <label htmlFor="contact-name">
-              Name <span style={{ color: '#ff6b6b' }}>*</span>
+              Name
             </label>
             <input
               type="text"
@@ -152,7 +151,7 @@ export default function ContactForm() {
               value={formData.name}
               onChange={(e) => handleChange('name', e.target.value)}
               onBlur={() => handleBlur('name')}
-              placeholder="Your full name"
+              placeholder="Your name"
               aria-invalid={touched.name && errors.name ? 'true' : 'false'}
               aria-describedby={touched.name && errors.name ? 'name-error' : undefined}
             />
@@ -165,7 +164,7 @@ export default function ContactForm() {
 
           <div className={`form-group ${touched.email && errors.email ? 'has-error' : ''}`}>
             <label htmlFor="contact-email">
-              Email <span style={{ color: '#ff6b6b' }}>*</span>
+              Email
             </label>
             <input
               type="email"
@@ -173,7 +172,7 @@ export default function ContactForm() {
               value={formData.email}
               onChange={(e) => handleChange('email', e.target.value)}
               onBlur={() => handleBlur('email')}
-              placeholder="your.email@example.com"
+              placeholder="you@example.com"
               aria-invalid={touched.email && errors.email ? 'true' : 'false'}
               aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
             />
@@ -186,14 +185,14 @@ export default function ContactForm() {
 
           <div className={`form-group ${touched.message && errors.message ? 'has-error' : ''}`}>
             <label htmlFor="contact-message">
-              Message <span style={{ color: '#ff6b6b' }}>*</span>
+              Message
             </label>
             <textarea
               id="contact-message"
               value={formData.message}
               onChange={(e) => handleChange('message', e.target.value)}
               onBlur={() => handleBlur('message')}
-              placeholder="Tell me about your project, collaboration idea, or just say hello..."
+              placeholder="The role, project or collaboration you have in mind"
               aria-invalid={touched.message && errors.message ? 'true' : 'false'}
               aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
             />
@@ -206,32 +205,21 @@ export default function ContactForm() {
 
           <button
             type="submit"
-            className="form-submit"
+            className="btn primary form-submit"
             disabled={isSubmitting || (hasErrors && (touched.name || touched.email || touched.message))}
           >
-            {isSubmitting ? 'Sending...' : 'Send Message'}
+            {isSubmitting ? 'Sending…' : 'Send message'}
           </button>
 
           {statusMessage && (
             <div
               className={`status-message ${status}`}
               role="alert"
-              style={{
-                marginTop: '16px',
-                padding: '12px',
-                borderRadius: '10px',
-                fontSize: '14px',
-                textAlign: 'center',
-                backgroundColor: status === 'success' ? 'rgba(46, 213, 115, 0.15)' : 'rgba(255, 107, 107, 0.15)',
-                border: `1px solid ${status === 'success' ? 'rgba(46, 213, 115, 0.3)' : 'rgba(255, 107, 107, 0.3)'}`,
-                color: status === 'success' ? '#2ed573' : '#ff6b6b'
-              }}
             >
               {statusMessage}
             </div>
           )}
         </form>
-      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import portfolioData from '../data/portfolio.json';
 import DarkModeToggle from './DarkModeToggle';
+import { Menu, X } from './icons';
 
 interface HeaderProps {
   activeSection: string;
@@ -88,68 +89,57 @@ export default function Header({ activeSection }: HeaderProps) {
     window.history.pushState(null, '', window.location.pathname);
   };
 
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
   return (
     <header className={`site-header ${headerHidden ? 'hidden' : ''}`}>
       <div className="container header-inner">
-        <div className="brand" onClick={handleBrandClick}>
-          <div className="avatar" aria-hidden="true">{personal.initials}</div>
-          <div>
-            <div className="name">{personal.name}</div>
-            <div className="role">{personal.role}</div>
-          </div>
-        </div>
-
-        <button
-          className={`mobile-menu-toggle ${mobileMenuOpen ? 'active' : ''}`}
-          aria-label="Toggle menu"
-          aria-expanded={mobileMenuOpen}
-          onClick={toggleMobileMenu}
-        >
-          <span className="hamburger"></span>
+        <button type="button" className="brand" onClick={handleBrandClick} aria-label={`${personal.name}, back to top`}>
+          <span className="brand-mark" aria-hidden="true">{personal.initials}</span>
+          <span className="brand-name">{personal.name}</span>
         </button>
 
-        <nav className="nav">
+        <nav className="nav" aria-label="Sections">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={activeSection === link.href.slice(1) ? 'active' : ''}
+              className={`nav-link ${activeSection === link.href.slice(1) ? 'active' : ''}`}
+              aria-current={activeSection === link.href.slice(1) ? 'true' : undefined}
               onClick={(e) => handleNavClick(e, link.href)}
             >
               {link.label}
             </a>
           ))}
+        </nav>
+
+        <div className="header-actions">
           <DarkModeToggle />
           <a
             href="#contact"
-            className={`btn small ${activeSection === 'contact' ? 'active' : ''}`}
+            className="btn small contact-btn"
             onClick={(e) => handleNavClick(e, '#contact')}
           >
-            Contact Me
+            Contact
           </a>
-        </nav>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <div className={`mobile-menu ${mobileMenuOpen ? 'active' : ''}`}>
-        {navLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            onClick={(e) => handleNavClick(e, link.href)}
-          >
-            {link.label}
-          </a>
-        ))}
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '12px 0' }}>
-          <DarkModeToggle />
+        <div className="container">
+          {[...navLinks, { href: '#contact', label: 'Contact' }].map((link) => (
+            <a key={link.href} href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
+              {link.label}
+            </a>
+          ))}
         </div>
-        <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')}>
-          Contact Me
-        </a>
       </div>
     </header>
   );

@@ -2,9 +2,9 @@
   "personal": {
     "name": "Arjun Nair",
     "initials": "AN",
-    "role": "M.Sc. Aeronautical Engineering (Politecnico di Milano)",
-    "title": "Aeronautical engineer-in-training building validated models, practical prototypes, and reliable systems through code and design.",
-    "lead": "Detail-oriented graduate student with foundations in aerodynamics, mechanical design, materials research, and software-driven engineering—comfortable across numerical methods, programming, automation, experiments, and fast-paced teams.",
+    "role": "M.Sc. Aeronautical Engineering · Politecnico di Milano",
+    "title": "Aeronautical engineer building validated models and working prototypes",
+    "lead": "Graduate student working across aerodynamics, mechanical design, materials research and software-driven engineering, from numerical methods and code to experiments and prototypes.",
     "email": "arjunnair0404@gmail.com",
     "phone": "+39 350 881 8171",
     "whatsapp": "+919923963928",
@@ -39,7 +39,7 @@
   },
   "education": [
     {
-      "period": "Sept 2025 – Present",
+      "period": "Sep 2025 – Present",
       "degree": "Politecnico di Milano — M.Sc. Aeronautical Engineering",
       "location": "Milan, Italy"
     },
@@ -269,7 +269,7 @@
   ],
   "contact": {
     "title": "Let's talk",
-    "description": "Email is usually the fastest way to reach me.",
-    "description2": "Open to internships, research collaborations, and engineering roles."
+    "description": "Email is usually the fastest way to reach me",
+    "description2": "Open to internships, research collaborations and engineering roles"
   }
 }
